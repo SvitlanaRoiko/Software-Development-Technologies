@@ -1,0 +1,84 @@
+:root{--red:#b3262e;--dark:#4a1014;--cream:#fff8f0;--ink:#2b2b2b;--card:#ffffff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+.hero{background:linear-gradient(135deg,var(--red),var(--dark));color:#fff;text-align:center;padding:48px 16px}
+.hero__emoji{font-size:64px}
+.hero h1{font-size:clamp(1.8rem,6vw,2.6rem);margin:8px 0}
+.hero__lead{opacity:.9;font-size:1.1rem}
+.container{max-width:1100px;margin:0 auto;padding:24px 16px}
+
+/* Grid: картки інформації */
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-48px}
+.info__card{background:var(--card);border-radius:12px;padding:16px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.info__card span{display:block;font-size:1rem;color:#595959}
+.info__card strong{font-size:1.2rem;color:var(--red)}
+
+/* Flexbox: інгредієнти + кроки */
+.layout{display:flex;gap:24px;margin-top:32px;align-items:flex-start}
+.ingredients{flex:1 1 300px;background:var(--card);border-radius:12px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.steps{flex:2 1 500px}
+h2{color:var(--red);margin-bottom:12px}
+.ingredients ul{list-style:none}
+.ingredients li{padding:12px 0;min-height:44px;border-bottom:1px dashed #ddd}
+.ingredients li:last-child{border-bottom:0}
+.steps ol{list-style:none;counter-reset:step}
+.steps li{counter-increment:step;position:relative;background:var(--card);border-radius:12px;padding:16px 16px 16px 64px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.steps li::before{content:counter(step);position:absolute;left:16px;top:16px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.steps h3{margin-bottom:4px}
+.tip{margin-top:24px;background:#ffe9c7;border-left:6px solid #f0a030;padding:16px;border-radius:8px}
+.footer{text-align:center;padding:20px;background:var(--dark);color:#fff;margin-top:24px}
+
+/* ===== Практична №8: інтерактивність ===== */
+.hidden{display:none}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:8px;padding:12px 20px;min-height:44px;min-width:44px;font-size:1rem;font-family:inherit;cursor:pointer;transition:transform .15s,background .2s}
+.btn:hover{background:var(--dark);transform:translateY(-2px)}
+.btn--alt{background:#f0a030;color:#2b2b2b}
+.btn--alt:hover{background:#d98a1c}
+.btn--small{width:44px;height:44px;padding:0;font-size:1.4rem}
+.servings{display:flex;align-items:center;gap:10px;margin-left:auto}
+.message{margin-top:16px;padding:14px 16px;border-radius:8px;background:#e8f5e9;border-left:6px solid #43a047;animation:fade .4s}
+.message--tip{background:#fff3cd;border-left-color:#f0a030}
+.message button{float:right;border:0;background:none;font-size:1.2rem;cursor:pointer}
+.ingredients li{cursor:pointer}
+.ingredients li:hover{background:#fff3f3}
+.ingredients li.done{text-decoration:line-through;color:#6b6b6b}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ===== Практична №9: адаптивність ===== */
+html{scroll-behavior:smooth}
+body{font-size:1rem;overflow-wrap:break-word}
+#info,#controls,#recipe{scroll-margin-top:72px}
+/* адаптивні зображення, відео, карти та iframe */
+img,video,iframe{max-width:100%;height:auto}
+.embed{position:relative;width:100%;aspect-ratio:16/9}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* навігація та бургер */
+.nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:0 16px;background:var(--dark);color:#fff}
+.nav__brand{color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.nav__links{list-style:none;display:flex;gap:8px;margin-left:auto}
+.nav__links a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:#fff;text-decoration:none;border-radius:8px}
+.nav__links a:hover,.nav__links a:focus-visible{background:rgba(255,255,255,.18)}
+.burger{display:none;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#fff;font-size:1.6rem;cursor:pointer}
+.burger:hover{background:rgba(255,255,255,.18)}
+a:focus-visible,button:focus-visible{outline:3px solid #f0a030;outline-offset:2px}
+/* планшет: 768–1023 px */
+@media (min-width:768px) and (max-width:1023px){
+  .info{grid-template-columns:repeat(2,1fr);margin-top:-40px}
+  .layout{gap:16px}
+  .ingredients{flex:1 1 260px}
+}
+/* смартфон: до 767 px */
+@media (max-width:767px){
+  .burger{display:block}
+  .nav__links{display:none;width:100%;flex-direction:column;gap:0;padding-bottom:8px}
+  .nav.open .nav__links{display:flex}
+  .info{grid-template-columns:1fr;margin-top:-32px}
+  .layout{flex-direction:column}
+  .ingredients,.steps{width:100%;flex:none}
+  .controls{flex-direction:column;align-items:stretch}
+  .btn{width:100%}
+  .btn--small{width:44px}
+  .servings{margin-left:0;justify-content:space-between}
+  .steps li{padding:16px 16px 16px 60px}
+}
